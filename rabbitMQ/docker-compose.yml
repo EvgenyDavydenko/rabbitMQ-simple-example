@@ -1,0 +1,18 @@
+services:
+    rabbitmq:
+        image: rabbitmq:4.2.5-management
+        container_name: rabbitmq_server
+        restart: always
+        environment:
+            - RABBITMQ_DEFAULT_USER=guest
+            - RABBITMQ_DEFAULT_PASS=guest
+        ports:
+            - "15672:15672" # Порт для панели управления RabbitMQ
+            # - "5672:5672"   # Порт для подключения клиентов
+        networks:
+            - docker_network
+
+networks:
+    docker_network:
+        name: shared_network
+        driver: bridge

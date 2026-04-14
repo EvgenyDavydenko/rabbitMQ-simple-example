@@ -1,0 +1,19 @@
+services:
+    phpcli-producer:
+        build: docker
+        image: phpcli:latest
+        container_name: phpcli-producer
+        volumes:
+            - ./:/var/www/backend
+        networks:
+            - docker_network
+
+networks:
+    docker_network:
+        name: shared_network
+        driver: bridge
+
+# ps aux
+# supervisorctl status
+
+# docker logs phpcli-producer
